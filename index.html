@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12304a">
+  <title>Ôn tập học kì I – Khoa học tự nhiên 6</title>
+  <style>
+    :root {
+      --navy: #12304a;
+      --navy-2: #1b4662;
+      --teal: #0f8b83;
+      --teal-dark: #08756f;
+      --mint: #e8f7f4;
+      --ink: #1c2b39;
+      --muted: #657789;
+      --line: #dce5ec;
+      --paper: #ffffff;
+      --bg: #f3f7fa;
+      --green: #16834a;
+      --green-bg: #e9f8ef;
+      --red: #c43d46;
+      --red-bg: #fff0f0;
+      --amber: #a96508;
+      --amber-bg: #fff6e5;
+      --shadow: 0 12px 34px rgba(18, 48, 74, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(15, 139, 131, 0.08), transparent 23rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+
+    button:focus-visible,
+    input:focus-visible,
+    label:focus-within {
+      outline: 3px solid rgba(15, 139, 131, 0.25);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto 112px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 38px 32px;
+      border-radius: 26px;
+      color: #fff;
+      background: linear-gradient(125deg, #102d46 0%, #174c62 58%, #087f78 100%);
+      box-shadow: 0 18px 44px rgba(18, 48, 74, 0.19);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 310px;
+      height: 310px;
+      right: -70px;
+      top: -170px;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      right: 90px;
+      bottom: -165px;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      color: #d9f5ef;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 17px 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .hero-meta span {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.1);
+      color: #f1fffc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 0.8fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .overview-card {
+      min-height: 108px;
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 5px 18px rgba(18, 48, 74, 0.035);
+    }
+
+    .overview-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .overview-value {
+      color: var(--navy);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overview-note {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 10px;
+      margin-top: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eef2;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0f8b83, #55b89b);
+      transition: width 180ms ease;
+    }
+
+    .panel {
+      margin-top: 18px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-heading p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .required-note {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #33485a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #ccd8e1;
+      border-radius: 11px;
+      background: #fbfdfe;
+      color: var(--ink);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .field input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15,139,131,0.1);
+      outline: none;
+    }
+
+    .field input.invalid {
+      border-color: var(--red);
+      background: #fffafa;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-message.show { display: block; }
+
+    .section {
+      margin-top: 24px;
+      scroll-margin-top: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0 0 14px;
+      padding: 17px 19px;
+      border-radius: 15px;
+      background: #eaf3f6;
+      color: var(--navy);
+    }
+
+    .section-index {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 39px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .section-title p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .question-card {
+      margin: 12px 0;
+      padding: 19px 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--paper);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+      scroll-margin-top: 18px;
+    }
+
+    .question-card.needs-attention {
+      border-color: #e8ad4d;
+      background: linear-gradient(0deg, rgba(255,246,229,0.32), rgba(255,246,229,0.32)), #fff;
+      box-shadow: 0 0 0 3px rgba(232,173,77,0.09);
+    }
+
+    .question-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 13px;
+    }
+
+    .question-number {
+      display: inline-grid;
+      min-width: 38px;
+      height: 29px;
+      padding: 0 8px;
+      place-items: center;
+      border-radius: 8px;
+      background: #edf3f7;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .question-text {
+      margin: 1px 0 0;
+      color: #25394a;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-left: 49px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #e0e8ee;
+      border-radius: 10px;
+      background: #fbfdfe;
+      color: #405366;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+
+    .option:hover { border-color: #9fc9c5; background: #f6fcfb; }
+
+    .option input {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      margin: 2px 0 0;
+      accent-color: var(--teal);
+    }
+
+    .option.selected {
+      border-color: var(--teal);
+      background: var(--mint);
+      color: #155b56;
+      font-weight: 700;
+    }
+
+    .tf-list {
+      display: grid;
+      gap: 10px;
+      margin-left: 49px;
+    }
+
+    .tf-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 13px;
+      border: 1px solid #e2e9ee;
+      border-radius: 11px;
+      background: #fbfdfe;
+    }
+
+    .tf-item.missing-item {
+      border-color: #e8ad4d;
+      background: var(--amber-bg);
+    }
+
+    .tf-statement {
+      color: #405366;
+      font-size: 14px;
+    }
+
+    .tf-letter {
+      display: inline-block;
+      min-width: 23px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .tf-controls {
+      display: flex;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 76px;
+      padding: 7px 9px;
+      border: 1px solid #d9e3e9;
+      border-radius: 9px;
+      background: #fff;
+      color: #526678;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tf-choice input {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: var(--teal);
+    }
+
+    .tf-choice.selected {
+      border-color: var(--teal);
+      background: var(--mint);
+      color: #155b56;
+    }
+
+    .short-input-wrap { margin-left: 49px; }
+
+    .short-input {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 13px;
+      border: 1px solid #ccd8e1;
+      border-radius: 10px;
+      background: #fbfdfe;
+      color: var(--ink);
+    }
+
+    .short-input:focus {
+      border-color: var(--teal);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15,139,131,0.1);
+    }
+
+
+    .feedback {
+      display: none;
+      margin: 14px 0 0 49px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.correct { border: 1px solid #b8e2c7; background: var(--green-bg); color: #17663d; }
+    .feedback.incorrect { border: 1px solid #f0c0c3; background: var(--red-bg); color: #9f2e36; }
+    .feedback.neutral { border: 1px solid #dce5ec; background: #f5f8fa; color: #43596b; }
+
+    .feedback strong { display: block; margin-bottom: 3px; }
+
+    .tf-feedback {
+      display: none;
+      grid-column: 1 / -1;
+      margin-top: 2px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .tf-feedback.show { display: block; }
+    .tf-feedback.correct { background: var(--green-bg); color: #17663d; }
+    .tf-feedback.incorrect { background: var(--red-bg); color: #9f2e36; }
+
+    .score-guide {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .score-guide div {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fbfdfe;
+    }
+
+    .score-guide strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .score-guide span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 24px;
+      border: 1px solid #b8dcd7;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #effaf7, #ffffff);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+
+    .result-panel.show { display: block; }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .result-top h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .result-name {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .result-score {
+      color: var(--teal-dark);
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #d9f2e7;
+      color: #146640;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .result-stat {
+      padding: 13px;
+      border: 1px solid #dcebe7;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.82);
+    }
+
+    .result-stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .section-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .section-result {
+      padding: 12px;
+      border-radius: 11px;
+      background: #eaf3f6;
+      color: #385366;
+      font-size: 12px;
+    }
+
+    .section-result strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .result-footnote {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .action-bar {
+      position: fixed;
+      z-index: 20;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(210,222,230,0.9);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .action-inner {
+      display: flex;
+      width: min(1120px, 100%);
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 9px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 17px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { cursor: not-allowed; opacity: 0.55; transform: none; }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 5px 13px rgba(15,139,131,0.2);
+    }
+
+    .btn-primary:hover { background: var(--teal-dark); }
+
+    .btn-secondary {
+      border-color: #cbd8e1;
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover { background: #f2f7fa; }
+
+    .btn-reset {
+      border-color: #e2d5d5;
+      background: #fff;
+      color: #8e3a40;
+    }
+
+    .btn-reset:hover { background: #fff5f5; }
+
+    .footer-note {
+      margin: 22px 0 0;
+      color: #7b8b98;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 20px, 620px); margin-top: 10px; }
+      .hero { padding: 27px 22px; border-radius: 20px; }
+      .overview { grid-template-columns: 1fr 1fr; }
+      .overview-card:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+      .panel { padding: 18px 15px; }
+      .student-grid { grid-template-columns: 1fr; }
+      .panel-heading { flex-direction: column; gap: 5px; }
+      .options { grid-template-columns: 1fr; margin-left: 0; }
+      .tf-list, .short-input-wrap { margin-left: 0; }
+      .feedback { margin-left: 0; }
+      .tf-item { grid-template-columns: 1fr; }
+      .tf-controls { justify-content: flex-start; }
+      .result-stats { grid-template-columns: repeat(2, 1fr); }
+      .section-results { grid-template-columns: 1fr; }
+      .score-guide { grid-template-columns: 1fr; }
+      .action-inner { flex-direction: column-reverse; }
+      .action-group { display: grid; grid-template-columns: 1fr 1fr; }
+      .action-group .btn-primary { grid-column: 1 / -1; }
+      .action-inner > .btn { width: 100%; }
+      .action-bar { padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); }
+      .btn { min-height: 42px; padding: 9px 11px; }
+    }
+
+    @media (max-width: 420px) {
+      .overview { gap: 8px; }
+      .overview-card { padding: 13px; }
+      .overview-value { font-size: 22px; }
+      .question-card { padding: 15px 12px; }
+      .question-head { gap: 8px; }
+      .question-text { font-size: 14px; }
+      .tf-controls { gap: 5px; }
+      .tf-choice { min-width: 70px; }
+      .result-top { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page-shell { width: 100%; margin: 0; }
+      .hero { color: #fff; box-shadow: none; }
+      .action-bar { display: none; }
+      .panel, .question-card, .result-panel { box-shadow: none; break-inside: avoid; }
+      .question-card { break-inside: avoid; }
+      input { border: 1px solid #999 !important; }
+      .footer-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Học liệu số tương tác · KHTN 6</span>
+        <h1>Ôn tập học kì I<br>Khoa học tự nhiên 6</h1>
+        <p>Hệ thống câu hỏi ôn tập theo tài liệu nguồn. Hoàn thành bài làm, kiểm tra tiến độ và nộp bài để xem kết quả cùng lời giải từng câu.</p>
+        <div class="hero-meta">
+          <span>Năm học 2026–2027</span>
+          <span>Thang điểm 10</span>
+          <span>61 ý/câu cần trả lời</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="overview" aria-label="Thông tin làm bài">
+      <div class="overview-card">
+        <span class="overview-label">⏱ Thời gian làm bài</span>
+        <div class="overview-value" id="timer">00:00</div>
+        <span class="overview-note">Đồng hồ bắt đầu khi mở bài</span>
+      </div>
+      <div class="overview-card">
+        <span class="overview-label">Tiến độ hoàn thành</span>
+        <div class="overview-value"><span id="progressPercent">0</span><span style="font-size:16px">%</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="overview-note" id="progressText">Đã trả lời 0/61 ý/câu</span>
+      </div>
+      <div class="overview-card">
+        <span class="overview-label">Cấu trúc bài</span>
+        <div class="overview-value">3 phần</div>
+        <span class="overview-note">29 trắc nghiệm · 20 ý Đ/S · 12 trả lời ngắn</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="studentHeading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="studentHeading">Thông tin học sinh</h2>
+          <p>Nhập đầy đủ họ tên và lớp trước khi nộp bài.</p>
+        </div>
+        <span class="required-note">(*) Thông tin bắt buộc</span>
+      </div>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên *</label>
+          <input id="studentName" type="text" autocomplete="name" maxlength="100" aria-required="true">
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp *</label>
+          <input id="studentClass" type="text" autocomplete="off" maxlength="30" aria-required="true">
+        </div>
+      </div>
+      <div class="form-message" id="formMessage" role="alert">Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài.</div>
+    </section>
+
+    <div class="score-guide" aria-label="Phân bổ điểm">
+      <div><strong>Phần I · 4,0 điểm</strong><span>29 câu trắc nghiệm, mỗi câu tính điểm bằng nhau.</span></div>
+      <div><strong>Phần II · 4,0 điểm</strong><span>5 câu Đúng/Sai, mỗi ý đúng được 0,2 điểm.</span></div>
+      <div><strong>Phần III · 2,0 điểm</strong><span>12 câu trả lời ngắn, mỗi câu tính điểm bằng nhau.</span></div>
+    </div>
+
+    <main id="quizMain">
+      <section class="section" id="partOne">
+        <div class="section-title">
+          <span class="section-index">I</span>
+          <div>
+            <h2>Trắc nghiệm chọn 1 đáp án</h2>
+            <p>Chọn một phương án đúng nhất cho mỗi câu. Tổng điểm: 4,0.</p>
+          </div>
+        </div>
+        <div id="mcqContainer"></div>
+      </section>
+
+      <section class="section" id="partTwo">
+        <div class="section-title">
+          <span class="section-index">II</span>
+          <div>
+            <h2>Trắc nghiệm Đúng – Sai</h2>
+            <p>Ở mỗi câu, xác định từng nhận định a), b), c), d) là đúng hay sai. Tổng điểm: 4,0.</p>
+          </div>
+        </div>
+        <div id="tfContainer"></div>
+      </section>
+
+      <section class="section" id="partThree">
+        <div class="section-title">
+          <span class="section-index">III</span>
+          <div>
+            <h2>Trả lời ngắn</h2>
+            <p>Nhập câu trả lời ngắn gọn vào ô bên dưới. Tổng điểm: 2,0.</p>
+          </div>
+        </div>
+        <div id="shortContainer"></div>
+      </section>
+    </main>
+
+    <section class="result-panel" id="resultPanel" aria-live="polite" aria-labelledby="resultHeading">
+      <div class="result-top">
+        <div>
+          <h2 id="resultHeading">Kết quả bài làm</h2>
+          <p class="result-name" id="resultStudent"></p>
+          <span class="grade-pill" id="gradeLabel"></span>
+        </div>
+        <div class="result-score" id="finalScore">0,0/10</div>
+      </div>
+      <div class="result-stats">
+        <div class="result-stat"><strong id="correctTotal">0/61</strong><span>Số ý/câu đúng</span></div>
+        <div class="result-stat"><strong id="wrongTotal">0</strong><span>Số ý/câu chưa đúng</span></div>
+        <div class="result-stat"><strong id="answeredTotal">0/61</strong><span>Đã trả lời</span></div>
+        <div class="result-stat"><strong id="timeResult">00:00</strong><span>Thời gian làm bài</span></div>
+      </div>
+      <div class="section-results">
+        <div class="section-result"><strong id="mcqResult">0/29 · 0,00 điểm</strong>Phần I – Trắc nghiệm</div>
+        <div class="section-result"><strong id="tfResult">0/20 · 0,00 điểm</strong>Phần II – Đúng/Sai</div>
+        <div class="section-result"><strong id="shortResult">0/12 · 0,00 điểm</strong>Phần III – Trả lời ngắn</div>
+      </div>
+      <p class="result-footnote">Kết quả được chấm tự động theo đáp án của tài liệu ôn tập. Phản hồi và đáp án đúng được hiển thị ngay dưới từng câu. Ngưỡng xếp loại áp dụng trong học liệu: Xuất sắc từ 9,0; Giỏi từ 8,0 đến dưới 9,0; Khá từ 6,5 đến dưới 8,0; Trung bình từ 5,0 đến dưới 6,5; Cần cố gắng dưới 5,0 điểm.</p>
+    </section>
+
+    <p class="footer-note">Tệp HTML hoạt động độc lập trên trình duyệt, không cần kết nối Internet hoặc cài đặt thư viện.</p>
+  </div>
+
+  <div class="action-bar">
+    <div class="action-inner">
+      <button class="btn btn-reset" id="resetButton" type="button">↻ Làm lại</button>
+      <div class="action-group">
+        <button class="btn btn-secondary" id="checkProgressButton" type="button">Kiểm tra tiến độ</button>
+        <button class="btn btn-primary" id="submitButton" type="button">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // Google Apps Script Web App nhận kết quả bài làm
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTBUUJ3iB5xDgDZ8HDxI6UGdMZL3UZMcnjzL819OLmrfoK4eOWaUK7LvVDErSN0Uf6cw/exec";
+
+    async function sendResultToGoogleSheets(payload) {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        showNotice(
+          "Đã gửi yêu cầu lưu kết quả đến Google Sheets. Hãy kiểm tra trang tính để xác nhận dữ liệu đã được ghi.",
+          "success"
+        );
+      } catch (error) {
+        console.error("Lỗi gửi kết quả đến Google Sheets:", error);
+        showNotice(
+          "Không gửi được kết quả đến Google Sheets. Hãy kiểm tra kết nối Internet và URL Apps Script.",
+          "warning"
+        );
+      }
+    }
+
+    const mcqQuestions = [
+{
+        id: 1,
+        text: "Tế bào là:",
+        options: [
+          ["A", "Đơn vị cấu tạo cơ bản của tất cả các nguyên liệu."],
+          ["B", "Đơn vị cấu tạo cơ bản của tất cả các vật liệu."],
+          ["C", "Đơn vị cấu tạo cơ bản của tất cả các vật thể."],
+          ["D", "Đơn vị cấu tạo cơ bản của tất cả các cơ thể sống."]
+        ],
+        answer: "D",
+        explanation: "Tế bào là đơn vị cấu tạo cơ bản của tất cả các cơ thể sống."
+      },
+{
+        id: 2,
+        text: "Nhóm sinh vật nào sau đây thuộc giới Khởi sinh?",
+        options: [
+          ["A", "Tôm sông, cua đồng."],
+          ["B", "Rêu tường, dương xỉ."],
+          ["C", "Nấm rơm, nấm men."],
+          ["D", "Vi khuẩn lam, vi khuẩn E. coli."]
+        ],
+        answer: "D",
+        explanation: "Vi khuẩn lam và vi khuẩn E. coli thuộc nhóm sinh vật nhân sơ của giới Khởi sinh."
+      },
+{
+        id: 3,
+        text: "Thành phần nào sau đây có ở cả tế bào thực vật và tế bào động vật?",
+        options: [
+          ["A", "Màng tế bào."],
+          ["B", "Lục lạp."],
+          ["C", "Vỏ protein."],
+          ["D", "Thành tế bào."]
+        ],
+        answer: "A",
+        explanation: "Cả tế bào thực vật và tế bào động vật đều có màng tế bào."
+      },
+{
+        id: 4,
+        text: "Đặc điểm nào sau đây thể hiện cơ thể sống?",
+        options: [
+          ["A", "Chỉ có khả năng di chuyển."],
+          ["B", "Có khả năng thực hiện các quá trình sống cơ bản như dinh dưỡng, hô hấp, sinh trưởng, sinh sản và cảm ứng."],
+          ["C", "Chỉ có khả năng thay đổi kích thước."],
+          ["D", "Chỉ có khả năng thay đổi hình dạng."]
+        ],
+        answer: "B",
+        explanation: "Cơ thể sống thực hiện các quá trình sống cơ bản như dinh dưỡng, hô hấp, sinh trưởng, sinh sản và cảm ứng."
+      },
+{
+        id: 5,
+        text: "Trong không khí khô, khí nào chiếm tỉ lệ thể tích lớn nhất?",
+        options: [
+          ["A", "Argon và các khí hiếm."],
+          ["B", "Carbon dioxide."],
+          ["C", "Nitrogen"],
+          ["D", "Oxygen"]
+        ],
+        answer: "C",
+        explanation: "Nitrogen là khí chiếm tỉ lệ thể tích lớn nhất trong không khí khô."
+      },
+{
+        id: 6,
+        text: "Phát biểu nào sau đây đúng về vai trò của oxygen?",
+        options: [
+          ["A", "Oxygen cần thiết cho sự hô hấp và duy trì sự cháy."],
+          ["B", "Oxygen là nguồn cung cấp năng lượng trực tiếp cho cơ thể."],
+          ["C", "Oxygen chỉ tồn tại trong không khí."],
+          ["D", "Oxygen không tham gia vào quá trình cháy."]
+        ],
+        answer: "A",
+        explanation: "Oxygen cần thiết cho quá trình hô hấp và có vai trò duy trì sự cháy."
+      },
+{
+        id: 7,
+        text: "Khi làm thí nghiệm với hóa chất hoặc cồn, hành động nào không đảm bảo an toàn trong phòng thực hành?",
+        options: [
+          ["A", "Đọc kĩ nhãn hóa chất trước khi sử dụng."],
+          ["B", "Nếm thử hoặc đưa thẳng lọ hóa chất lên mũi ngửi sát."],
+          ["C", "Buộc gọn tóc dài và không ăn uống trong phòng thí nghiệm."],
+          ["D", "Đeo kính bảo hộ và găng tay khi cần thiết."]
+        ],
+        answer: "B",
+        explanation: "Không được nếm thử hóa chất hoặc đưa trực tiếp lọ hóa chất lên mũi ngửi sát vì có thể gây nguy hiểm."
+      },
+{
+        id: 8,
+        text: "Hỗn hợp nào sau đây là hỗn hợp đồng nhất?",
+        options: [
+          ["A", "Cát trộn với sỏi."],
+          ["B", "Dầu ăn và nước."],
+          ["C", "Nước muối."],
+          ["D", "Phù sa đục trong nước sông."]
+        ],
+        answer: "C",
+        explanation: "Nước muối có thành phần phân bố đồng đều, tạo thành hỗn hợp đồng nhất."
+      },
+{
+        id: 9,
+        text: "Sự chuyển từ thể lỏng sang thể khí diễn ra ở cả trong lòng chất lỏng và trên mặt thoáng khi đạt tới nhiệt độ nhất định gọi là:",
+        options: [
+          ["A", "Sự bay hơi."],
+          ["B", "Sự sôi."],
+          ["C", "Sự đông đặc."],
+          ["D", "Sự nóng chảy."]
+        ],
+        answer: "B",
+        explanation: "Sự sôi diễn ra ở cả trong lòng chất lỏng và trên mặt thoáng khi chất lỏng đạt đến nhiệt độ sôi."
+      },
+{
+        id: 10,
+        text: "Nhóm chất dinh dưỡng nào là nguồn cung cấp năng lượng chủ yếu cho cơ thể?",
+        options: [
+          ["A", "Carbohydrate."],
+          ["B", "Chất khoáng."],
+          ["C", "Vitamin."],
+          ["D", "Nước."]
+        ],
+        answer: "A",
+        explanation: "Carbohydrate là nguồn cung cấp năng lượng chủ yếu cho cơ thể."
+      },
+{
+        id: 11,
+        text: "Thứ tự đúng của các bậc phân loại từ thấp đến cao là:",
+        options: [
+          ["A", "Loài → Họ → Chi → Bộ → Lớp → Ngành → Giới."],
+          ["B", "Giới → Ngành → Lớp → Bộ → Họ → Chi → Loài."],
+          ["C", "Loài → Chi → Họ → Bộ → Lớp → Ngành → Giới."],
+          ["D", "Chi → Loài → Họ → Bộ → Lớp → Ngành → Giới."]
+        ],
+        answer: "C",
+        explanation: "Thứ tự từ thấp đến cao là: Loài, Chi, Họ, Bộ, Lớp, Ngành, Giới."
+      },
+{
+        id: 12,
+        text: "Để quan sát hình dạng và cấu tạo của tế bào vi khuẩn, chúng ta cần sử dụng dụng cụ nào?",
+        options: [
+          ["A", "Kính thiên văn."],
+          ["B", "Kính lúp."],
+          ["C", "Kính hiển vi quang học."],
+          ["D", "Nhiệt kế."]
+        ],
+        answer: "C",
+        explanation: "Tế bào vi khuẩn có kích thước rất nhỏ, cần sử dụng kính hiển vi để quan sát."
+      },
+{
+        id: 13,
+        text: "Để tách muối ăn ra khỏi dung dịch nước muối, ta dùng phương pháp",
+        options: [
+          ["A", "Cô cạn."],
+          ["B", "Dùng nam châm."],
+          ["C", "Chiết bằng phễu chiết."],
+          ["D", "Lọc qua giấy."]
+        ],
+        answer: "A",
+        explanation: "Cô cạn làm nước bay hơi, giúp thu lại muối ăn đã hòa tan."
+      },
+{
+        id: 14,
+        text: "Tập hợp các tế bào có cùng hình dạng và cùng thực hiện một chức năng nhất định gọi là gì?",
+        options: [
+          ["A", "Mô."],
+          ["B", "Cơ quan."],
+          ["C", "Cơ thể."],
+          ["D", "Hệ cơ quan."]
+        ],
+        answer: "A",
+        explanation: "Mô là tập hợp các tế bào có cùng hình dạng và cùng thực hiện một chức năng nhất định."
+      },
+{
+        id: 15,
+        text: "Bào quan nào ở tế bào thực vật thực hiện quá trình quang hợp, hấp thụ ánh sáng để tổng hợp chất hữu cơ?",
+        options: [
+          ["A", "Ti thể."],
+          ["B", "Không bào."],
+          ["C", "Nhân tế bào."],
+          ["D", "Lục lạp."]
+        ],
+        answer: "D",
+        explanation: "Lục lạp chứa chất diệp lục, hấp thụ ánh sáng và là nơi diễn ra quá trình quang hợp."
+      },
+{
+        id: 16,
+        text: "Quá trình phân chia của tế bào giúp cơ thể sinh vật:",
+        options: [
+          ["A", "Chỉ thay đổi hình dạng tế bào."],
+          ["B", "Chỉ tăng về số lượng tế bào."],
+          ["C", "Tăng số lượng tế bào, làm cơ thể lớn lên và thay thế các tế bào già, chết."],
+          ["D", "Ngừng phát triển khi trưởng thành."]
+        ],
+        answer: "C",
+        explanation: "Sự phân chia làm tăng số lượng tế bào, góp phần giúp cơ thể lớn lên và thay thế tế bào già, chết."
+      },
+{
+        id: 17,
+        text: "Đá vôi, quặng bauxite, đất sét được xếp vào nhóm nào dưới đây?",
+        options: [
+          ["A", "Lương thực."],
+          ["B", "Nhiên liệu."],
+          ["C", "Thực phẩm."],
+          ["D", "Nguyên liệu."]
+        ],
+        answer: "D",
+        explanation: "Đá vôi, quặng bauxite và đất sét là các nguyên liệu được sử dụng trong sản xuất."
+      },
+{
+        id: 18,
+        text: "Chất tồn tại ở thể nào có hình dạng và thể tích xác định, khó bị nén?",
+        options: [
+          ["A", "Thể rắn."],
+          ["B", "Cả thể lỏng và thể khí."],
+          ["C", "Thể khí."],
+          ["D", "Thể lỏng."]
+        ],
+        answer: "A",
+        explanation: "Chất rắn có hình dạng và thể tích xác định, đồng thời khó bị nén."
+      },
+{
+        id: 19,
+        text: "Điểm khác biệt quan trọng nhất giữa tế bào nhân sơ và tế bào nhân thực là:",
+        options: [
+          ["A", "Tế bào nhân thực không có màng tế bào."],
+          ["B", "Tế bào nhân sơ có kích thước rất lớn."],
+          ["C", "Tế bào nhân sơ có chứa lục lạp để quang hợp."],
+          ["D", "Tế bào nhân sơ chưa có nhân hoàn chỉnh với màng nhân bao bọc."]
+        ],
+        answer: "D",
+        explanation: "Tế bào nhân sơ chưa có nhân hoàn chỉnh được bao bọc bởi màng nhân."
+      },
+{
+        id: 20,
+        text: "Lĩnh vực nào sau đây nghiên cứu về các chất và sự biến đổi của chúng?",
+        options: [
+          ["A", "Sinh học"],
+          ["B", "Khoa học Trái Đất"],
+          ["C", "Hóa học"],
+          ["D", "Vật lí học"]
+        ],
+        answer: "C",
+        explanation: "Hóa học nghiên cứu về các chất, thành phần, tính chất và sự biến đổi của chúng."
+      },
+{
+        id: 21,
+        text: "Đơn vị đo chiều dài hợp pháp trong hệ đo lường chính thức của nước ta là:",
+        options: [
+          ["A", "Kilômét (km)."],
+          ["B", "Mét (m)."],
+          ["C", "Xentimét (cm)."],
+          ["D", "Milimét (mm)."]
+        ],
+        answer: "B",
+        explanation: "Mét (m) là đơn vị cơ bản đo chiều dài trong hệ đo lường quốc tế và được sử dụng trong hệ đo lường chính thức của nước ta."
+      },
+{
+        id: 22,
+        text: "Ví dụ nào sau đây thể hiện cơ thể đơn bào?",
+        options: [
+          ["A", "Con mèo."],
+          ["B", "Con cá chép."],
+          ["C", "Cây phượng vĩ."],
+          ["D", "Trùng roi xanh."]
+        ],
+        answer: "D",
+        explanation: "Trùng roi xanh là cơ thể đơn bào, chỉ được cấu tạo từ một tế bào."
+      },
+{
+        id: 23,
+        text: "Cho hỗn hợp gồm bột sắt và bột lưu huỳnh. Cách nhanh nhất để tách riêng bột sắt là:",
+        options: [
+          ["A", "Lọc qua rây."],
+          ["B", "Dùng nam châm đưa lại gần hỗn hợp."],
+          ["C", "Đun nóng hỗn hợp."],
+          ["D", "Hòa tan vào nước rồi lọc."]
+        ],
+        answer: "B",
+        explanation: "Sắt bị nam châm hút, còn lưu huỳnh không bị hút nên có thể dùng nam châm để tách bột sắt."
+      },
+{
+        id: 24,
+        text: "Màng tế bào có chức năng nào sau đây?",
+        options: [
+          ["A", "Tham gia quá trình trao đổi chất giữa tế bào và môi trường."],
+          ["B", "Là nơi xảy ra các hoạt động sống của tế bào."],
+          ["C", "Điều khiển các hoạt động sống của tế bào."],
+          ["D", "Là nơi xảy ra quá trình hấp thụ chất dinh dưỡng."]
+        ],
+        answer: "A",
+        explanation: "Màng tế bào tham gia kiểm soát và trao đổi chất giữa tế bào với môi trường."
+      },
+{
+        id: 25,
+        text: "Ba thành phần chính của một tế bào nhân thực là:",
+        options: [
+          ["A", "Màng tế bào, lục lạp, tế bào chất."],
+          ["B", "Màng tế bào, tế bào chất, nhân."],
+          ["C", "Nhân, thành tế bào, ti thể."],
+          ["D", "Thành tế bào, lục lạp, không bào."]
+        ],
+        answer: "B",
+        explanation: "Ba thành phần chính của tế bào nhân thực là màng tế bào, tế bào chất và nhân."
+      },
+{
+        id: 26,
+        text: "Lứa tuổi từ 11–15 tuổi có sự phát triển nhanh chóng về chiều cao. Chất quan trọng nhất cho sự phát triển của xương là:",
+        options: [
+          ["A", "Carbohydrate."],
+          ["B", "Protein."],
+          ["C", "Calcium."],
+          ["D", "Chất béo."]
+        ],
+        answer: "C",
+        explanation: "Calcium là chất khoáng quan trọng đối với sự phát triển và chắc khỏe của xương."
+      },
+{
+        id: 27,
+        text: "Cơ thể đơn bào và cơ thể đa bào khác nhau chủ yếu ở điểm nào?",
+        options: [
+          ["A", "Hình dạng."],
+          ["B", "Màu sắc."],
+          ["C", "Số lượng tế bào tạo thành."],
+          ["D", "Kích thước."]
+        ],
+        answer: "C",
+        explanation: "Cơ thể đơn bào được cấu tạo từ một tế bào, còn cơ thể đa bào được cấu tạo từ nhiều tế bào."
+      },
+{
+        id: 28,
+        text: "Nhiên liệu nào sau đây là nhiên liệu tái tạo, thân thiện với môi trường?",
+        options: [
+          ["A", "Biogas."],
+          ["B", "Than đá."],
+          ["C", "Khí tự nhiên."],
+          ["D", "Xăng dầu."]
+        ],
+        answer: "A",
+        explanation: "Biogas là nhiên liệu có thể được tạo ra từ chất thải hữu cơ và thuộc nhóm nhiên liệu tái tạo."
+      },
+{
+        id: 29,
+        text: "Vật liệu nào sau đây dẫn điện tốt, thường dùng làm lõi dây dẫn điện?",
+        options: [
+          ["A", "Gỗ khô."],
+          ["B", "Nhựa PVC."],
+          ["C", "Đồng."],
+          ["D", "Thủy tinh."]
+        ],
+        answer: "C",
+        explanation: "Đồng dẫn điện tốt và thường được sử dụng làm lõi dây dẫn điện."
+      }
+    ];
+
+    const tfQuestions = [
+      {
+        id: 31,
+        text: "Nhận định nào đúng hay sai",
+        statements: [
+          { key: "a", text: "Tính tan trong nước, nhiệt độ nóng chảy và tính dẫn điện là các tính chất vật lí của chất.", answer: true, explanation: "Đúng. Đây là các tính chất vật lí, có thể nhận biết mà không làm biến đổi chất thành chất khác." },
+          { key: "b", text: "Khi đun nóng đường kính trên ngọn lửa, đường chuyển sang màu đen và có mùi khét là biểu hiện của tính chất hóa học.", answer: true, explanation: "Đúng. Đường biến đổi tạo thành chất mới, thể hiện tính chất hóa học." },
+          { key: "c", text: "Nước đá tan thành nước lỏng là quá trình tạo thành chất mới.", answer: false, explanation: "Sai. Nước đá chuyển từ thể rắn sang thể lỏng nhưng vẫn là nước, không tạo thành chất mới." },
+          { key: "d", text: "Đinh sắt để lâu ngoài không khí ẩm bị gỉ là thể hiện tính chất hóa học của sắt.", answer: true, explanation: "Đúng. Sắt bị biến đổi và tạo thành gỉ sắt, thể hiện tính chất hóa học." }
+        ]
+      },
+      {
+        id: 32,
+        text: "Trong giờ thực hành, một nhóm học sinh quan sát các mẫu vật gồm: nước cất, nước muối, nước bùn và hỗn hợp dầu ăn với nước sau khi lắc đều. Các bạn đưa ra một số nhận xét sau:",
+        statements: [
+          { key: "a", text: "Nước cất được xem là chất tinh khiết.", answer: true, explanation: "Đúng. Nước cất được xem là chất tinh khiết." },
+          { key: "b", text: "Nước muối là chất tinh khiết vì không nhìn thấy các thành phần tách riêng bằng mắt thường.", answer: false, explanation: "Sai. Nước muối là hỗn hợp đồng nhất của muối và nước; không nhìn thấy các thành phần riêng biệt không có nghĩa là chất tinh khiết." },
+          { key: "c", text: "Nước bùn là nhũ tương vì các hạt đất phân tán trong nước.", answer: false, explanation: "Sai. Nước bùn là huyền phù, không phải nhũ tương; nhũ tương là hỗn hợp của các chất lỏng không tan vào nhau." },
+          { key: "d", text: "Dầu ăn và nước có thể tách bằng phễu chiết vì hai chất lỏng không tan vào nhau và tạo thành hai lớp.", answer: true, explanation: "Đúng. Dầu ăn và nước không tan vào nhau, tạo thành hai lớp chất lỏng nên có thể dùng phễu chiết." }
+        ]
+      },
+      {
+        id: 33,
+        text: "Các nhận định sau đây về phương pháp tách chất khỏi hỗn hợp là đúng hay sai?",
+        statements: [
+          { key: "a", text: "Để tách dầu ăn ra khỏi nước, phương pháp lọc là phù hợp nhất.", answer: false, explanation: "Sai. Dầu ăn và nước là hai chất lỏng không tan vào nhau, có thể tách bằng phễu chiết." },
+          { key: "b", text: "Có thể sử dụng phương pháp lọc để giữ lại cát không tan khi tách cát ra khỏi nước.", answer: true, explanation: "Đúng. Cát không tan trong nước và bị giữ lại trên giấy lọc." },
+          { key: "c", text: "Muốn thu được muối ăn từ nước muối, có thể sử dụng phương pháp cô cạn để làm nước bay hơi.", answer: true, explanation: "Đúng. Cô cạn làm nước bay hơi và thu lại muối ăn." },
+          { key: "d", text: "Phễu chiết được sử dụng để tách muối ăn đã hòa tan ra khỏi nước muối.", answer: false, explanation: "Sai. Muối đã hòa tan trong nước; để thu muối cần dùng phương pháp cô cạn, không dùng phễu chiết." }
+        ]
+      },
+      {
+        id: 34,
+        text: "Khi tìm hiểu về cấu tạo tế bào, một nhóm học sinh quan sát hình ảnh tế bào vi khuẩn, tế bào thực vật và tế bào động vật. Nhóm đưa ra các nhận định:",
+        statements: [
+          { key: "a", text: "Tất cả các tế bào đều có màng tế bào và tế bào chất.", answer: true, explanation: "Đúng. Màng tế bào và tế bào chất là các thành phần có ở mọi tế bào." },
+          { key: "b", text: "Tế bào nhân sơ có nhân hoàn chỉnh được bao bọc bởi màng nhân.", answer: false, explanation: "Sai. Tế bào nhân sơ chưa có nhân hoàn chỉnh với màng nhân bao bọc." },
+          { key: "c", text: "Tế bào thực vật điển hình có thành tế bào, lục lạp và không bào lớn.", answer: true, explanation: "Đúng. Đây là những đặc điểm cấu tạo điển hình của tế bào thực vật." },
+          { key: "d", text: "Khi màng tế bào bị tổn thương nghiêm trọng, quá trình trao đổi chất giữa tế bào và môi trường vẫn không bị ảnh hưởng.", answer: false, explanation: "Sai. Màng tế bào tham gia trao đổi chất giữa tế bào và môi trường; tổn thương nghiêm trọng sẽ ảnh hưởng đến quá trình này." }
+        ]
+      },
+      {
+        id: 35,
+        text: "Dựa vào kiến thức về sự lớn lên và phân chia tế bào, hãy xác định tính đúng – sai của các nhận định sau:",
+        statements: [
+          { key: "a", text: "Một tế bào sau một lần phân chia sẽ tạo thành 2 tế bào con.", answer: true, explanation: "Đúng. Một lần phân chia của tế bào tạo thành hai tế bào con." },
+          { key: "b", text: "Một tế bào sau hai lần phân chia liên tiếp có thể tạo thành 4 tế bào con.", answer: true, explanation: "Đúng. Từ một tế bào, lần phân chia thứ nhất tạo hai tế bào; hai tế bào này tiếp tục phân chia tạo bốn tế bào." },
+          { key: "c", text: "Sự lớn lên và phân chia tế bào không có vai trò đối với sự sinh trưởng của cơ thể đa bào.", answer: false, explanation: "Sai. Sự lớn lên và phân chia tế bào có vai trò quan trọng đối với sự sinh trưởng của cơ thể đa bào." },
+          { key: "d", text: "Khi vết thương trên da lành lại, quá trình phân chia tế bào góp phần tạo ra tế bào mới thay thế các tế bào bị tổn thương.", answer: true, explanation: "Đúng. Phân chia tế bào tạo ra tế bào mới, góp phần thay thế tế bào bị tổn thương." }
+        ]
+      }
+    ];
+
+    const shortQuestions = [
+      { id: 37, text: "Quặng bauxite dùng để sản xuất gì?", answer: "Kim loại nhôm", accepted: ["nhôm", "kim loại nhôm"] },
+      { id: 38, text: "Thành phần chính của đá vôi là gì?", answer: "Calcium carbonat", accepted: ["calcium carbonat", "canxi cacbonat", "calcium carbonate", "caco3"] },
+      { id: 39, text: "Nước muối là chất tinh khiết hay hỗn hợp?", answer: "Hỗn hợp", accepted: ["hỗn hợp", "hon hop"] },
+      { id: 40, text: "Hỗn hợp dầu ăn và nước sau khi lắc đều thuộc loại hỗn hợp nào?", answer: "Nhũ tương", accepted: ["nhũ tương", "nhu tuong"] },
+      { id: 41, text: "Vi khuẩn thuộc nhóm sinh vật nhân sơ hay nhân thực?", answer: "Nhân sơ", accepted: ["nhân sơ", "sinh vật nhân sơ", "nhan so"] },
+      { id: 42, text: "Có bao nhiêu chất tinh khiết trong dãy các chất sau: vàng, khí oxygen, nước suối, nước cất, sữa tươi?", answer: "3", accepted: ["3", "ba"] },
+      { id: 43, text: "Có bao nhiêu cơ thể đơn bào trong các sinh vật sau: vi khuẩn, nấm rơm, nấm men, con thỏ, tảo lục, con cá?", answer: "3", accepted: ["3", "ba"] },
+      { id: 44, text: "Cấu trúc nào của tế bào thực vật giúp cây cứng cáp dù không có hệ xương nâng đỡ như ở động vật?", answer: "Thành tế bào", accepted: ["thành tế bào", "thanh te bao"] },
+      { id: 45, text: "Đơn vị cơ sở cấu tạo nên cơ thể sống gọi là gì?", answer: "Tế bào", accepted: ["tế bào", "te bao"] },
+      { id: 46, text: "Loại nhiên liệu nào gây ô nhiễm nhất trong các nguồn nhiên liệu hóa thạch?", answer: "Than đá", accepted: ["than đá", "than da"] },
+      { id: 47, text: "Cơ thể được cấu tạo từ nhiều tế bào gọi là cơ thể gì?", answer: "Đa bào", accepted: ["đa bào", "da bao", "cơ thể đa bào", "co the da bao"] },
+      { id: 48, text: "Nhiều mô cùng phối hợp thực hiện một chức năng tạo thành cấp tổ chức nào?", answer: "Cơ quan", accepted: ["cơ quan", "co quan"] }
+    ];
+
+    const TOTAL_RESPONSE_UNITS = mcqQuestions.length + tfQuestions.reduce((sum, q) => sum + q.statements.length, 0) + shortQuestions.length;
+    const timerElement = document.getElementById("timer");
+    const progressPercentElement = document.getElementById("progressPercent");
+    const progressTextElement = document.getElementById("progressText");
+    const progressFillElement = document.getElementById("progressFill");
+    const progressTrackElement = document.getElementById("progressTrack");
+    const formMessage = document.getElementById("formMessage");
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const resultPanel = document.getElementById("resultPanel");
+    const checkProgressButton = document.getElementById("checkProgressButton");
+    const submitButton = document.getElementById("submitButton");
+    const resetButton = document.getElementById("resetButton");
+
+    let elapsedSeconds = 0;
+    let timerHandle = null;
+    let isSubmitted = false;
+    let progressWasChecked = false;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerHandle = window.setInterval(() => {
+        if (!isSubmitted) {
+          elapsedSeconds += 1;
+          timerElement.textContent = formatTime(elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerHandle !== null) {
+        window.clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    function renderMcq() {
+      const container = document.getElementById("mcqContainer");
+      container.innerHTML = mcqQuestions.map((question) => {
+        const optionsHtml = question.options.map(([letter, text]) => `
+          <label class="option" data-option-label="${question.id}-${letter}">
+            <input type="radio" name="mcq-${question.id}" value="${letter}" aria-label="Câu ${question.id}, phương án ${letter}">
+            <span><strong>${letter}.</strong> ${escapeHtml(text)}</span>
+          </label>
+        `).join("");
+
+        return `
+          <article class="question-card" id="mcq-card-${question.id}" data-question-card>
+            <div class="question-head">
+              <span class="question-number">Câu ${question.id}</span>
+              <p class="question-text">${escapeHtml(question.text)}</p>
+            </div>
+            <div class="options">${optionsHtml}</div>
+            <div class="feedback" id="mcq-feedback-${question.id}" aria-live="polite"></div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTrueFalse() {
+      const container = document.getElementById("tfContainer");
+      container.innerHTML = tfQuestions.map((question) => {
+        const statementsHtml = question.statements.map((statement) => `
+          <div class="tf-item" id="tf-item-${question.id}-${statement.key}">
+            <div class="tf-statement"><span class="tf-letter">${statement.key})</span>${escapeHtml(statement.text)}</div>
+            <div class="tf-controls">
+              <label class="tf-choice" data-tf-label="${question.id}-${statement.key}-true">
+                <input type="radio" name="tf-${question.id}-${statement.key}" value="true" aria-label="Câu ${question.id} ý ${statement.key}, Đúng">
+                <span>Đúng</span>
+              </label>
+              <label class="tf-choice" data-tf-label="${question.id}-${statement.key}-false">
+                <input type="radio" name="tf-${question.id}-${statement.key}" value="false" aria-label="Câu ${question.id} ý ${statement.key}, Sai">
+                <span>Sai</span>
+              </label>
+            </div>
+            <div class="tf-feedback" id="tf-feedback-${question.id}-${statement.key}" aria-live="polite"></div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="question-card" id="tf-card-${question.id}" data-question-card>
+            <div class="question-head">
+              <span class="question-number">Câu ${question.id}</span>
+              <p class="question-text">${escapeHtml(question.text)}</p>
+            </div>
+            <div class="tf-list">${statementsHtml}</div>
+            <div class="feedback" id="tf-summary-${question.id}"></div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderShortAnswers() {
+      const container = document.getElementById("shortContainer");
+      container.innerHTML = shortQuestions.map((question) => `
+        <article class="question-card" id="short-card-${question.id}" data-question-card>
+          <div class="question-head">
+            <span class="question-number">Câu ${question.id}</span>
+            <p class="question-text">${escapeHtml(question.text)}</p>
+          </div>
+          <div class="short-input-wrap">
+            <input class="short-input" id="short-${question.id}" type="text" maxlength="180" autocomplete="off" aria-label="Trả lời câu ${question.id}">
+          </div>
+          <div class="feedback" id="short-feedback-${question.id}" aria-live="polite"></div>
+        </article>
+      `).join("");
+    }
+
+    function getMcqAnswer(id) {
+      const selected = document.querySelector(`input[name="mcq-${id}"]:checked`);
+      return selected ? selected.value : null;
+    }
+
+    function getTfAnswer(questionId, key) {
+      const selected = document.querySelector(`input[name="tf-${questionId}-${key}"]:checked`);
+      if (!selected) return null;
+      return selected.value === "true";
+    }
+
+    function getShortAnswer(id) {
+      const input = document.getElementById(`short-${id}`);
+      return input ? input.value.trim() : "";
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+
+      mcqQuestions.forEach((question) => {
+        if (getMcqAnswer(question.id) !== null) count += 1;
+      });
+
+      tfQuestions.forEach((question) => {
+        question.statements.forEach((statement) => {
+          if (getTfAnswer(question.id, statement.key) !== null) count += 1;
+        });
+      });
+
+      shortQuestions.forEach((question) => {
+        if (getShortAnswer(question.id).length > 0) count += 1;
+      });
+
+      return count;
+    }
+
+    function updateProgress() {
+      const answered = getAnsweredCount();
+      const percent = Math.round((answered / TOTAL_RESPONSE_UNITS) * 100);
+      progressPercentElement.textContent = String(percent);
+      progressTextElement.textContent = `Đã trả lời ${answered}/${TOTAL_RESPONSE_UNITS} ý/câu`;
+      progressFillElement.style.width = `${percent}%`;
+      progressTrackElement.setAttribute("aria-valuenow", String(percent));
+
+      if (progressWasChecked && !isSubmitted) {
+        markIncompleteQuestions(false);
+      }
+    }
+
+    function markIncompleteQuestions(scrollToFirst) {
+      document.querySelectorAll("[data-question-card]").forEach((card) => {
+        card.classList.remove("needs-attention");
+      });
+      document.querySelectorAll(".tf-item").forEach((item) => {
+        item.classList.remove("missing-item");
+      });
+
+      const missingTargets = [];
+
+      mcqQuestions.forEach((question) => {
+        if (getMcqAnswer(question.id) === null) {
+          const card = document.getElementById(`mcq-card-${question.id}`);
+          card.classList.add("needs-attention");
+          missingTargets.push(card);
+        }
+      });
+
+      tfQuestions.forEach((question) => {
+        let questionHasMissing = false;
+        question.statements.forEach((statement) => {
+          if (getTfAnswer(question.id, statement.key) === null) {
+            questionHasMissing = true;
+            const item = document.getElementById(`tf-item-${question.id}-${statement.key}`);
+            item.classList.add("missing-item");
+            missingTargets.push(item);
+          }
+        });
+        if (questionHasMissing) {
+          document.getElementById(`tf-card-${question.id}`).classList.add("needs-attention");
+        }
+      });
+
+      shortQuestions.forEach((question) => {
+        if (getShortAnswer(question.id).length === 0) {
+          const card = document.getElementById(`short-card-${question.id}`);
+          card.classList.add("needs-attention");
+          missingTargets.push(card);
+        }
+      });
+
+      const missingCount = TOTAL_RESPONSE_UNITS - getAnsweredCount();
+
+      if (missingCount === 0) {
+        showNotice("Bạn đã trả lời đầy đủ tất cả câu hỏi.", "success");
+      } else {
+        showNotice(`Còn ${missingCount} ý/câu chưa trả lời. Các vị trí cần hoàn thành đã được đánh dấu màu hổ phách.`, "warning");
+        if (scrollToFirst && missingTargets.length > 0) {
+          missingTargets[0].scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function showNotice(message, type) {
+      let notice = document.getElementById("progressNotice");
+      if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "progressNotice";
+        notice.setAttribute("role", "status");
+        notice.style.margin = "14px 0";
+        notice.style.padding = "11px 14px";
+        notice.style.borderRadius = "10px";
+        notice.style.fontSize = "13px";
+        notice.style.fontWeight = "700";
+        const studentPanel = document.querySelector(".panel");
+        studentPanel.insertAdjacentElement("afterend", notice);
+      }
+
+      if (type === "success") {
+        notice.style.background = "#e9f8ef";
+        notice.style.color = "#17663d";
+        notice.style.border = "1px solid #b8e2c7";
+      } else {
+        notice.style.background = "#fff6e5";
+        notice.style.color = "#925907";
+        notice.style.border = "1px solid #f0d29b";
+      }
+      notice.textContent = message;
+    }
+
+    function normalizeAnswer(value) {
+      return String(value)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function gradeShortAnswer(question, value) {
+      const normalized = normalizeAnswer(value);
+      return question.accepted.some((answer) => normalizeAnswer(answer) === normalized);
+    }
+
+    function setFeedback(element, status, heading, body) {
+      element.className = `feedback show ${status}`;
+      element.innerHTML = `<strong>${escapeHtml(heading)}</strong>${escapeHtml(body)}`;
+    }
+
+    function gradeMcq() {
+      let correct = 0;
+      mcqQuestions.forEach((question) => {
+        const selected = getMcqAnswer(question.id);
+        const isCorrect = selected === question.answer;
+        if (isCorrect) correct += 1;
+
+        const correctOption = question.options.find((option) => option[0] === question.answer);
+        const feedback = document.getElementById(`mcq-feedback-${question.id}`);
+
+        if (isCorrect) {
+          setFeedback(feedback, "correct", "Chính xác.", `Đáp án đúng: ${question.answer}. ${correctOption[1]} ${question.explanation}`);
+        } else {
+          const selectedText = selected
+            ? `Bạn chọn ${selected}. ${question.options.find((option) => option[0] === selected)[1]} `
+            : "Bạn chưa chọn đáp án. ";
+          setFeedback(feedback, "incorrect", "Chưa chính xác.", `${selectedText}Đáp án đúng: ${question.answer}. ${correctOption[1]} ${question.explanation}`);
+        }
+
+        question.options.forEach(([letter]) => {
+          const label = document.querySelector(`[data-option-label="${question.id}-${letter}"]`);
+          label.classList.remove("selected");
+          const input = label.querySelector("input");
+          if (input.checked) label.classList.add("selected");
+        });
+      });
+
+      return { correct, points: correct * (4 / mcqQuestions.length) };
+    }
+
+    function gradeTrueFalse() {
+      let correct = 0;
+      let answered = 0;
+
+      tfQuestions.forEach((question) => {
+        let questionCorrect = 0;
+        question.statements.forEach((statement) => {
+          const selected = getTfAnswer(question.id, statement.key);
+          const isCorrect = selected === statement.answer;
+          if (selected !== null) answered += 1;
+          if (isCorrect) {
+            correct += 1;
+            questionCorrect += 1;
+          }
+
+          const feedback = document.getElementById(`tf-feedback-${question.id}-${statement.key}`);
+          const expected = statement.answer ? "Đúng" : "Sai";
+          feedback.className = `tf-feedback show ${isCorrect ? "correct" : "incorrect"}`;
+          const selectedText = selected === null ? "Chưa trả lời." : `Bạn chọn: ${selected ? "Đúng" : "Sai"}.`;
+          feedback.textContent = `${isCorrect ? "Chính xác." : "Chưa chính xác."} ${selectedText} Đáp án: ${expected}. ${statement.explanation}`;
+
+          const trueLabel = document.querySelector(`[data-tf-label="${question.id}-${statement.key}-true"]`);
+          const falseLabel = document.querySelector(`[data-tf-label="${question.id}-${statement.key}-false"]`);
+          trueLabel.classList.toggle("selected", trueLabel.querySelector("input").checked);
+          falseLabel.classList.toggle("selected", falseLabel.querySelector("input").checked);
+        });
+
+        const summary = document.getElementById(`tf-summary-${question.id}`);
+        const allCorrect = questionCorrect === question.statements.length;
+        setFeedback(
+          summary,
+          allCorrect ? "correct" : "neutral",
+          `Kết quả câu ${question.id}: ${questionCorrect}/${question.statements.length} ý đúng.`,
+          "Mỗi ý đúng được tính điểm độc lập."
+        );
+      });
+
+      return { correct, answered, points: correct * 0.2 };
+    }
+
+    function gradeShort() {
+      let correct = 0;
+      shortQuestions.forEach((question) => {
+        const value = getShortAnswer(question.id);
+        const isCorrect = gradeShortAnswer(question, value);
+        if (isCorrect) correct += 1;
+
+        const feedback = document.getElementById(`short-feedback-${question.id}`);
+        if (isCorrect) {
+          setFeedback(feedback, "correct", "Chính xác.", `Đáp án theo tài liệu: ${question.answer}.`);
+        } else {
+          const responseText = value.length > 0 ? `Câu trả lời của bạn: ${value}. ` : "Bạn chưa nhập câu trả lời. ";
+          setFeedback(feedback, "incorrect", "Chưa chính xác.", `${responseText}Đáp án theo tài liệu: ${question.answer}.`);
+        }
+      });
+
+      return { correct, points: correct * (2 / shortQuestions.length) };
+    }
+
+    function getGradeLabel(score) {
+      if (score >= 9) return "Xuất sắc";
+      if (score >= 8) return "Giỏi";
+      if (score >= 6.5) return "Khá";
+      if (score >= 5) return "Trung bình";
+      return "Cần cố gắng";
+    }
+
+    function showResult(mcqResult, tfResult, shortResult) {
+      const rawScore = mcqResult.points + tfResult.points + shortResult.points;
+      const finalScore = Math.round((rawScore + Number.EPSILON) * 10) / 10;
+      const totalCorrect = mcqResult.correct + tfResult.correct + shortResult.correct;
+      const answered = getAnsweredCount();
+      const totalWrong = TOTAL_RESPONSE_UNITS - totalCorrect;
+      const studentName = studentNameInput.value.trim();
+      const studentClass = studentClassInput.value.trim();
+
+      document.getElementById("resultStudent").textContent = `${studentName} · Lớp ${studentClass}`;
+      document.getElementById("gradeLabel").textContent = `Xếp loại: ${getGradeLabel(finalScore)}`;
+      document.getElementById("finalScore").textContent = `${finalScore.toFixed(1).replace(".", ",")}/10`;
+      document.getElementById("correctTotal").textContent = `${totalCorrect}/${TOTAL_RESPONSE_UNITS}`;
+      document.getElementById("wrongTotal").textContent = String(totalWrong);
+      document.getElementById("answeredTotal").textContent = `${answered}/${TOTAL_RESPONSE_UNITS}`;
+      document.getElementById("timeResult").textContent = formatTime(elapsedSeconds);
+
+      document.getElementById("mcqResult").textContent =
+        `${mcqResult.correct}/${mcqQuestions.length} · ${mcqResult.points.toFixed(2).replace(".", ",")} điểm`;
+      document.getElementById("tfResult").textContent =
+        `${tfResult.correct}/20 · ${tfResult.points.toFixed(2).replace(".", ",")} điểm`;
+      document.getElementById("shortResult").textContent =
+        `${shortResult.correct}/${shortQuestions.length} · ${shortResult.points.toFixed(2).replace(".", ",")} điểm`;
+
+      resultPanel.classList.add("show");
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function submitQuiz() {
+      if (isSubmitted) return;
+
+      const studentName = studentNameInput.value.trim();
+      const studentClass = studentClassInput.value.trim();
+
+      studentNameInput.classList.toggle("invalid", studentName.length === 0);
+      studentClassInput.classList.toggle("invalid", studentClass.length === 0);
+
+      if (studentName.length === 0 || studentClass.length === 0) {
+        formMessage.classList.add("show");
+        const firstMissing = studentName.length === 0 ? studentNameInput : studentClassInput;
+        firstMissing.focus();
+        firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      formMessage.classList.remove("show");
+      progressWasChecked = true;
+      markIncompleteQuestions(false);
+
+      const mcqResult = gradeMcq();
+      const tfResult = gradeTrueFalse();
+      const shortResult = gradeShort();
+
+      isSubmitted = true;
+      stopTimer();
+
+      document.querySelectorAll("#quizMain input").forEach((input) => {
+        input.disabled = true;
+      });
+      studentNameInput.disabled = true;
+      studentClassInput.disabled = true;
+      submitButton.disabled = true;
+      checkProgressButton.disabled = true;
+
+      showResult(mcqResult, tfResult, shortResult);
+
+      // Tổng điểm theo thang 10, làm tròn 1 chữ số thập phân
+      const rawScore =
+        mcqResult.points +
+        tfResult.points +
+        shortResult.points;
+
+      const totalScore = Math.round(
+        (rawScore + Number.EPSILON) * 10
+      ) / 10;
+
+      // Tên trường khớp với Google Apps Script
+      const resultData = {
+        lop: studentClass,
+        hoTen: studentName,
+        diemPhan1: Number(mcqResult.points.toFixed(2)),
+        diemPhan2: Number(tfResult.points.toFixed(2)),
+        diemPhan3: Number(shortResult.points.toFixed(2)),
+        tongDiem: totalScore,
+        thoiGian: formatTime(elapsedSeconds)
+      };
+
+      // Gửi tự động sau khi chấm bài
+      sendResultToGoogleSheets(resultData);
+    }
+
+    function resetQuiz() {
+      if (isSubmitted) {
+        const confirmed = window.confirm("Bạn đã nộp bài. Bạn có chắc chắn muốn xóa kết quả và làm lại từ đầu không?");
+        if (!confirmed) return;
+      } else if (getAnsweredCount() > 0) {
+        const confirmed = window.confirm("Bạn có chắc chắn muốn xóa các câu trả lời hiện tại và làm lại từ đầu không?");
+        if (!confirmed) return;
+      }
+
+      isSubmitted = false;
+      progressWasChecked = false;
+      elapsedSeconds = 0;
+      stopTimer();
+
+      studentNameInput.disabled = false;
+      studentClassInput.disabled = false;
+      studentNameInput.value = "";
+      studentClassInput.value = "";
+      studentNameInput.classList.remove("invalid");
+      studentClassInput.classList.remove("invalid");
+      formMessage.classList.remove("show");
+
+      document.querySelectorAll("#quizMain input").forEach((input) => {
+        input.disabled = false;
+        if (input.type === "radio") input.checked = false;
+        if (input.type === "text") input.value = "";
+      });
+
+      document.querySelectorAll("[data-question-card]").forEach((card) => {
+        card.classList.remove("needs-attention");
+      });
+      document.querySelectorAll(".tf-item").forEach((item) => {
+        item.classList.remove("missing-item");
+      });
+      document.querySelectorAll(".option, .tf-choice").forEach((label) => {
+        label.classList.remove("selected");
+      });
+      document.querySelectorAll(".feedback, .tf-feedback").forEach((feedback) => {
+        feedback.className = feedback.classList.contains("tf-feedback") ? "tf-feedback" : "feedback";
+        feedback.textContent = "";
+      });
+
+      resultPanel.classList.remove("show");
+      resultPanel.querySelectorAll("strong, p, span, div").forEach((element) => {
+        if (element.id && element.id !== "resultHeading") element.textContent = "";
+      });
+
+      const notice = document.getElementById("progressNotice");
+      if (notice) notice.remove();
+
+      submitButton.disabled = false;
+      checkProgressButton.disabled = false;
+      timerElement.textContent = "00:00";
+      updateProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAnswerChange(event) {
+      const target = event.target;
+      if (target.matches('input[type="radio"]')) {
+        const name = target.name;
+        document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+          const label = input.closest("label");
+          if (label) label.classList.toggle("selected", input.checked);
+        });
+      }
+      updateProgress();
+    }
+
+    renderMcq();
+    renderTrueFalse();
+    renderShortAnswers();
+
+    document.getElementById("quizMain").addEventListener("change", handleAnswerChange);
+    document.getElementById("quizMain").addEventListener("input", (event) => {
+      if (event.target.matches(".short-input")) updateProgress();
+    });
+
+    studentNameInput.addEventListener("input", () => {
+      studentNameInput.classList.remove("invalid");
+      if (studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0) {
+        formMessage.classList.remove("show");
+      }
+    });
+
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.classList.remove("invalid");
+      if (studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0) {
+        formMessage.classList.remove("show");
+      }
+    });
+
+    checkProgressButton.addEventListener("click", () => {
+      if (isSubmitted) return;
+      progressWasChecked = true;
+      markIncompleteQuestions(true);
+    });
+
+    submitButton.addEventListener("click", submitQuiz);
+    resetButton.addEventListener("click", resetQuiz);
+
+    updateProgress();
+    startTimer();
+  </script>
+</body>
+</html>
